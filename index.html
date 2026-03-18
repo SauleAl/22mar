@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Секретный сайт </title>
+
+<style>
+/* Подключаем красивый шрифт Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+/* Базовые стили */
+body {
+    margin: 0;
+    font-family: 'Pacifico', cursive;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+    overflow: auto;
+    background: linear-gradient(135deg, #fff0f5, #fef9f9);
+    transition: background 3s;
+}
+
+/* Ночной фон после ввода пароля */
+body.night {
+    background: linear-gradient(135deg, #ffe4e1, #ffb6c1, #ff69b4);
+}
+
+/* Блок логина */
+.login-box {
+    text-align: center;
+    z-index: 2;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 90%;
+}
+
+/* Поле ввода */
+input {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    width: 80%;
+    font-family: 'Pacifico', cursive;
+}
+
+/* Кнопка */
+button {
+    margin-top: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ffb6c1;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    width: 50%;
+    font-family: 'Quicksand', sans-serif;
+}
+
+/* Секретный контент */
+#secret {
+    display: none;
+    text-align: center;
+    animation: fadeIn 2s;
+    z-index: 2;
+    max-width: 90%;
+}
+
+#secret img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 20px;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+#secret video {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 15px;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Печатающийся текст */
+#typedText {
+    font-size: 1.1em;
+    margin-top: 10px;
+    line-height: 1.4em;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Нежные сердечки */
+.heart {
+    position: absolute;
+    color: #ffccd5;
+    font-size: 18px;
+    animation: fall linear infinite;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh) scale(0.7);}
+    50% {transform: translateY(50vh) scale(1);}
+    100% {transform: translateY(110vh) scale(0.8);}
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    input { width: 90%; font-size: 16px; }
+    button { width: 70%; font-size: 16px; }
+    #typedText { font-size: 1em; }
+    #secret img { max-width: 90%; }
+    #secret video { max-width: 90%; }
+}
+
+@media (max-width: 768px) {
+    #secret img { max-width: 350px; }
+    #secret video { max-width: 500px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box" id="login">
+    <h2>🔐 Введи пароль</h2>
+    <input type="password" id="password" placeholder="Пароль...">
+    <br>
+    <button onclick="checkPassword()">Открыть</button>
+    <p id="error"></p>
+</div>
+
+<div id="secret">
+    <h1>С годовщиной </h1>
+    <p id="typedText"></p>
+
+    <!-- Фото -->
+    <img src="22м.jpg" alt="photo">
+
+    <!-- Видео -->
+    <video controls>
+        <source src="video5321423037604599717.mp4" type="video/mp4">
+    </video>
+
+    <!-- Музыка -->
+    <audio id="music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+</div>
+
+<script>
+/* Проверка пароля */
+function checkPassword() {
+    const password = document.getElementById("password").value;
+
+    if(password === "22102025") { // <- поменяй пароль
+        document.getElementById("login").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+        document.body.classList.add("night");
+
+        document.getElementById("music").play();
+        createHearts();
+        typeText();
+    } else {
+        document.getElementById("error").innerText = "❌ Неверный пароль";
+    }
+}
+
+/* Печатающийся текст */
+const message = "Ты самый важный человек в моей жизни. Спасибо за все моменты. Я тебя очень люблю ";
+let i = 0;
+function typeText() {
+    if(i < message.length) {
+        document.getElementById("typedText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeText, 50);
+    }
+}
+
+/* Нежные падающие сердечки */
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💗";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.fontSize = (Math.random()*20+15) + "px";
+        heart.style.animationDuration = (Math.random()*3+3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
